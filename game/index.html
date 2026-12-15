@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum of Almost — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #4a3826 0%, #2a1f14 55%, #1a120a 100%);
+    color: #f3e5c3;
+    padding: 10px 14px 12px;
+  }
+  header {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand h1 { margin: 0; font-size: 30px; letter-spacing: 0.04em; color: #ffd94d; text-shadow: 0 2px 0 rgba(0,0,0,0.55); }
+  .brand p { margin: 1px 0 0; font-size: 13.5px; color: #d9c9a3; font-style: italic; }
+  .counterBox {
+    text-align: center; background: linear-gradient(180deg, #7a1f2b, #5d1620);
+    border: 2px solid #ffd94d; border-radius: 14px; padding: 5px 26px 7px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  #counter { font-size: 38px; font-weight: 800; line-height: 1; color: #fff; letter-spacing: 0.03em; }
+  #counterSub { font-size: 11.5px; color: #ffd9e2; margin-top: 2px; }
+  .stats { display: flex; gap: 10px; text-align: center; }
+  .stat { background: rgba(0,0,0,0.38); border: 1.6px solid rgba(255,217,77,0.55); border-radius: 12px; padding: 5px 14px 6px; min-width: 92px; }
+  .stat .v { font-size: 23px; font-weight: 800; color: #fff; line-height: 1.1; }
+  .stat .k { font-size: 11px; color: #d9c9a3; text-transform: uppercase; letter-spacing: 0.08em; }
+  #timer.danger { color: #ff7b7b; }
+  .bar {
+    max-width: 1280px; margin: 9px auto 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  #galleryTitle { font-size: 19px; font-weight: 700; color: #ffe9a8; }
+  #galleryEra { font-size: 13px; color: #cbb98d; font-style: italic; margin-left: 8px; }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  button {
+    font-family: inherit; cursor: pointer; border-radius: 10px;
+    border: 1.6px solid rgba(255,217,77,0.7); background: rgba(0,0,0,0.42); color: #ffe9a8;
+    padding: 6px 13px; font-size: 14px; font-weight: 700;
+  }
+  button:hover { background: rgba(122,31,43,0.75); color: #fff; }
+  #hintBtn { background: linear-gradient(180deg, #2e7f86, #1f5a60); color: #eafffb; border-color: #7ee0d2; }
+  #modeLabel { font-size: 13px; color: #7ee0d2; font-style: italic; }
+  #galleryChips { max-width: 1280px; margin: 8px auto 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .gchip { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; opacity: 0.92; }
+  .gchip.active { background: #7a1f2b; color: #fff; border-color: #ffd94d; }
+  .gchip.done { background: rgba(46,158,91,0.4); color: #d8ffe6; }
+  .gchip:disabled { opacity: 0.38; cursor: default; }
+  main {
+    max-width: 1280px; margin: 9px auto 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  figure { margin: 0; }
+  .frame {
+    border: 7px solid #8a6238; outline: 2.4px solid #ffd94d; border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(0,0,0,0.6);
+    background: #20160d; line-height: 0;
+  }
+  canvas { width: 100%; height: auto; display: block; cursor: crosshair; border-radius: 2px; }
+  figcaption {
+    text-align: center; font-size: 16px; font-weight: 800; letter-spacing: 0.14em;
+    padding: 6px 0 0; color: #ffe9a8;
+  }
+  figcaption .sub { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0.02em; color: #cbb98d; font-style: italic; }
+  .evidence {
+    max-width: 1280px; margin: 9px auto 0;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: rgba(0,0,0,0.4); border: 1.6px solid rgba(255,217,77,0.5);
+    border-radius: 12px; padding: 7px 13px;
+  }
+  #taxonomy { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tchip {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px;
+    border-radius: 999px; border: 1.4px dashed rgba(243,229,195,0.55); color: #d9c9a3;
+  }
+  .tchip.got { background: #2e9e5b; border: 1.4px solid #b8ffd2; color: #fff; }
+  #evidence { font-size: 13.5px; color: #ffe9a8; }
+  #message {
+    max-width: 1280px; margin: 8px auto 0; text-align: center;
+    font-size: 15.5px; color: #fff3d6; min-height: 21px;
+  }
+  .controls { max-width: 1280px; margin: 3px auto 0; text-align: center; font-size: 12.5px; color: #b8a67e; }
+  #overlay {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(16,10,5,0.72); z-index: 10; padding: 20px;
+  }
+  #overlay.show { display: flex; }
+  .card {
+    max-width: 620px; text-align: center; padding: 30px 38px;
+    background: linear-gradient(180deg, #3d2c1a, #2a1f14);
+    border: 3px solid #ffd94d; border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.7);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 32px; color: #ffd94d; }
+  .card p { font-size: 16.5px; line-height: 1.55; color: #f3e5c3; margin: 0 0 20px; }
+  .bigbtn {
+    font-size: 17px; padding: 11px 22px; margin: 0 6px;
+    background: linear-gradient(180deg, #7a1f2b, #5d1620); color: #fff; border-color: #ffd94d;
+  }
+  .bigbtn:hover { background: linear-gradient(180deg, #9a2838, #7a1f2b); }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    header { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>🏛 Museum of Almost</h1>
+    <p>Eight galleries. Sixty-four forgeries. One sharp-eyed curator: you.</p>
+  </div>
+  <div class="counterBox">
+    <div id="counter">8 LEFT</div>
+    <div id="counterSub">of 8 differences in this gallery</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v" id="score">0</div><div class="k">Score</div></div>
+    <div class="stat"><div class="v" id="streak">Streak —</div><div class="k" id="modeLabel">Relaxed mode</div></div>
+    <div class="stat"><div class="v" id="timer">0:00</div><div class="k" id="timerLabel">Time</div></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div><span id="galleryTitle">Gallery 1 of 8</span><span id="galleryEra"></span></div>
+  <div class="actions">
+    <button id="hintBtn">💡 <span id="hints">Hint beacon (6)</span></button>
+    <button id="soundBtn">Sound on</button>
+    <button id="restartBtn">New visit</button>
+  </div>
+</div>
+<nav id="galleryChips" aria-label="Galleries"></nav>
+
+<main>
+  <figure>
+    <div class="frame"><canvas id="panelLeft" width="620" height="470" aria-label="The original gallery picture"></canvas></div>
+    <figcaption>THE ORIGINAL<span class="sub">as the curator left it</span></figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><canvas id="panelRight" width="620" height="470" aria-label="The forger's copy with eight differences"></canvas></div>
+    <figcaption>THE FORGERY<span class="sub">eight exhibits were tampered with</span></figcaption>
+  </figure>
+</main>
+
+<div class="evidence">
+  <div id="taxonomy" aria-label="Difference kinds found"></div>
+  <div id="evidence"></div>
+</div>
+<p id="message" role="status"></p>
+<p class="controls">Click either picture to mark a difference · the twin loupe follows your mouse on both pictures · arrow keys steer the reticle, Tab switches picture, Enter marks, H hint, M sound</p>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div id="overlay">
+  <div class="card">
+    <h2 id="overlayTitle">Museum of Almost</h2>
+    <p id="overlayBody"></p>
+    <div id="overlayButtons"></div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
