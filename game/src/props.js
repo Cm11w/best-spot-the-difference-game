@@ -36,7 +36,16 @@ function shine(c, x, y, r) {
 }
 function ribbon(c, x, y, col) {
   // The curator's tag, always on the exhibit's right: mirror checks read it.
-  shape(c, col, () => { c.moveTo(x, y); c.lineTo(x + 13, y + 4); c.lineTo(x, y + 9); c.lineTo(x + 3, y + 4); });
+  shape(c, col, () => { c.moveTo(x, y); c.lineTo(x + 17, y + 5.5); c.lineTo(x, y + 12); c.lineTo(x + 4, y + 5.5); });
+  circ(c, x + 3.4, y + 5.5, 2, '#fff8e8');
+}
+function sparkle(c, x, y, r) {
+  // A four point glint of lamplight on the exhibit's upper left.
+  c.beginPath();
+  c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y);
+  c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y);
+  c.quadraticCurveTo(x, y, x, y - r);
+  c.fillStyle = 'rgba(255,252,235,0.9)'; c.fill();
 }
 
 const DRAW = {
@@ -385,6 +394,12 @@ export const PROP_TYPES = Object.keys(DRAW);
 
 export function drawProp(c, type, x, y, s, col, acc) {
   const fn = DRAW[type] || DRAW.vase;
+  // Soft contact shadow grounding the exhibit on its pedestal.
+  c.beginPath(); c.ellipse(x + s * 0.08, y + s * 1.04, s * 0.64, s * 0.14, 0, 0, Math.PI * 2);
+  c.fillStyle = 'rgba(20,12,4,0.34)'; c.fill();
+  c.beginPath(); c.ellipse(x + s * 0.08, y + s * 1.04, s * 0.44, s * 0.09, 0, 0, Math.PI * 2);
+  c.fillStyle = 'rgba(20,12,4,0.30)'; c.fill();
   fn(c, x, y, s, col, acc);
-  ribbon(c, x + s * 0.62, y - s * 0.72, acc);
+  sparkle(c, x - s * 0.58, y - s * 0.78, s * 0.17);
+  ribbon(c, x + s * 0.60, y - s * 0.80, acc);
 }
