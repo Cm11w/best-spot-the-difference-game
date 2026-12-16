@@ -9,9 +9,12 @@
   html, body { margin: 0; min-height: 100%; }
   body {
     font-family: Georgia, 'Times New Roman', serif;
-    background: radial-gradient(1200px 700px at 50% -10%, #4a3826 0%, #2a1f14 55%, #1a120a 100%);
+    background:
+      radial-gradient(900px 480px at 50% -8%, rgba(255,220,150,0.30) 0%, rgba(255,220,150,0) 60%),
+      repeating-linear-gradient(90deg, rgba(255,240,200,0.045) 0 46px, rgba(0,0,0,0.16) 46px 58px, rgba(0,0,0,0) 58px 150px),
+      radial-gradient(1200px 700px at 50% -10%, #5a4230 0%, #2a1f14 55%, #150e07 100%);
     color: #f3e5c3;
-    padding: 10px 14px 12px;
+    padding: 8px 14px 10px;
   }
   header {
     max-width: 1280px; margin: 0 auto;
@@ -52,16 +55,21 @@
   .gchip.done { background: rgba(46,158,91,0.4); color: #d8ffe6; }
   .gchip:disabled { opacity: 0.38; cursor: default; }
   main {
-    max-width: 1280px; margin: 9px auto 0;
+    max-width: 1280px; margin: 7px auto 0;
     display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
   }
   figure { margin: 0; }
   .frame {
-    border: 7px solid #8a6238; outline: 2.4px solid #ffd94d; border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(0,0,0,0.6);
-    background: #20160d; line-height: 0;
+    padding: 9px; border: 2px solid #2c1c08; outline: 2.4px solid rgba(255,217,77,0.85);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #d9b36a 0%, #8a6238 22%, #5d3f20 45%, #c9a24e 62%, #5d3f20 82%, #a87c3f 100%);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.65), inset 0 0 0 2px rgba(255,240,200,0.35), inset 0 0 22px rgba(0,0,0,0.55);
+    line-height: 0;
   }
-  canvas { width: 100%; height: auto; display: block; cursor: crosshair; border-radius: 2px; }
+  canvas {
+    width: 100%; height: auto; display: block; cursor: crosshair; border-radius: 3px;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,0.7), 0 0 0 2px rgba(44,28,8,0.9);
+  }
   figcaption {
     text-align: center; font-size: 16px; font-weight: 800; letter-spacing: 0.14em;
     padding: 6px 0 0; color: #ffe9a8;
