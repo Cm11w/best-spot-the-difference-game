@@ -8,6 +8,8 @@ An original spot the difference game for the [Make the best spot the difference 
 
 A forger copied eight museum galleries and tampered with eight exhibits in each. You are the curator. Compare **THE ORIGINAL** with **THE FORGERY**, mark every difference, and fill the evidence board.
 
+Each gallery is a fully illustrated museum hall in its own era, not a bare shelf of icons: a large arched mural window painted for the period (a sun disc over pyramids and palms, a temple on a hill over the sea, a fjord with a longship under the moon, castle towers and a rose window, a domed Renaissance skyline, Fuji with a torii gate and cherry blossom, a Victorian clock tower with chimneys and gears, a ringed planet over the Earth horizon), three terraced shelves with period clutter, stone pedestals under spotlights, glass vitrine domes, rope barriers, brass name plaques, and a warm vignette. Both pictures share the same hall dressing, so the eight tampered exhibits are the only things that differ.
+
 ## The eight galleries
 
 1. Hall of the Sun King (Ancient Egypt)

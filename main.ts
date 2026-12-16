@@ -1,7 +1,10 @@
 // Museum of Almost, a spot the difference game for make.fun (Node 22, standard
 // library only). The game itself is the static site in game/: index.html plus
 // ES modules, no library, no build step and no network request, so it plays
-// offline in a desktop browser. This program hands the entry in: it copies
+// offline in a desktop browser. Every gallery is a fully illustrated museum
+// hall for its era (arched mural window, terraced shelves, pedestals under
+// spotlights, vitrine domes and rope barriers), drawn on canvas at run time.
+// This program hands the entry in: it copies
 // game/ and screenshots/ beside this file into the output directory and
 // writes dossier.json there with the vendored make.fun library.
 //
